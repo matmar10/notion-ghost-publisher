@@ -1,0 +1,44 @@
+# DigitalOcean Functions Project Configuration
+# https://docs.digitalocean.com/products/functions/reference/project-configuration/
+
+packages:
+  - name: publisher
+    # Shared environment variables for all functions in this package
+    environment:
+      NOTION_API_KEY: ${NOTION_API_KEY}
+      NOTION_DATABASE_ID: ${NOTION_DATABASE_ID}
+      NOTION_TITLE_PROPERTY: ${NOTION_TITLE_PROPERTY}
+      NOTION_STATUS_PROPERTY: ${NOTION_STATUS_PROPERTY}
+      NOTION_UPLOADED_STATUS: ${NOTION_UPLOADED_STATUS}
+      GHOST_URL: ${GHOST_URL}
+      GHOST_ADMIN_API_KEY: ${GHOST_ADMIN_API_KEY}
+      GHOST_API_VERSION: ${GHOST_API_VERSION}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL}
+
+    functions:
+      - name: notion-ghost
+        # Use Node.js 18 runtime
+        runtime: "nodejs:18"
+        # Expose as web function (HTTP accessible)
+        web: true
+        # Resource limits - increased for API calls
+        limits:
+          # 5 minutes timeout (300000ms) - needed for Claude API + multiple API calls
+          timeout: 300000
+          # 512MB memory for processing
+          memory: 512
+        # TypeScript build configuration
+        main: index.js
+        # Parameters (defaults, can be overridden at invocation)
+        parameters: {}
+
+        # Scheduled trigger - runs daily at 6 AM UTC
+        # Uncomment to enable scheduled publishing
+        # triggers:
+        #   - name: daily-publish
+        #     sourceType: scheduler
+        #     sourceDetails:
+        #       cron: "0 6 * * *"
+        #     withBody:
+        #       processAll: true

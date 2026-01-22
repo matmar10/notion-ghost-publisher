@@ -1,0 +1,34 @@
+{
+  "name": "notion-ghost-publisher",
+  "version": "1.0.0",
+  "description": "Automatically publish Notion database pages to Ghost CMS with AI-powered enhancements using Claude.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "outline": "npx tsx index.ts --mode outline --verbose",
+    "brainstorm": "npx tsx index.ts --mode brainstorm --verbose",
+    "sync": "npx tsx index.ts --mode sync --verbose",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^25.0.9",
+    "@types/yargs": "^17.0.35",
+    "eslint": "^9.39.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.53.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.2",
+    "@notionhq/client": "^2.2.15",
+    "@tryghost/admin-api": "^1.14.4",
+    "dotenv": "^17.2.3",
+    "yargs": "^17.7.2"
+  }
+}
