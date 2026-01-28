@@ -38,6 +38,13 @@ declare module '@tryghost/admin-api' {
     include?: string;
   }
 
+  interface PostBrowseOptions {
+    filter?: string;
+    limit?: number;
+    page?: number;
+    include?: string;
+  }
+
   interface Tag {
     id: string;
     name: string;
@@ -57,10 +64,22 @@ declare module '@tryghost/admin-api' {
     tags?: Tag[];
   }
 
+  interface BrowseResult extends Array<Post> {
+    meta?: {
+      pagination: {
+        page: number;
+        limit: number;
+        pages: number;
+        total: number;
+      };
+    };
+  }
+
   interface Posts {
     add(data: PostData, options?: PostAddOptions): Promise<Post>;
     edit(data: PostEditData, options?: PostAddOptions): Promise<Post>;
     read(options: PostReadOptions): Promise<Post>;
+    browse(options?: PostBrowseOptions): Promise<BrowseResult>;
   }
 
   class GhostAdminAPI {

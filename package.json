@@ -5,9 +5,9 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "outline": "npx tsx index.ts --mode outline --verbose",
-    "brainstorm": "npx tsx index.ts --mode brainstorm --verbose",
-    "sync": "npx tsx index.ts --mode sync --verbose",
+    "outline": "npx tsx index.ts outline --verbose",
+    "brainstorm": "npx tsx index.ts brainstorm --verbose",
+    "sync": "npx tsx index.ts sync --verbose",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "test": "echo \"Error: no test specified\" && exit 1"
