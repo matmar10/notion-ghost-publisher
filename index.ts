@@ -1885,9 +1885,9 @@ async function processBrainstormMode(
       log.debug(`Section ${i + 1} saved to Notion`, { length: sectionHtml.length });
     }
 
-    // 6. Update status to "Draft"
-    await notion.setStatus(pageId, 'Draft');
-    log.info('Status updated to "Draft"');
+    // 6. Update status to "Editing"
+    await notion.setStatus(pageId, 'Editing');
+    log.info('Status updated to "Editing"');
 
     return {
       pageId,
